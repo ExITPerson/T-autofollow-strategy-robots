@@ -15,6 +15,9 @@ tinkoff-investments = "^0.2.0b117"
 pandas = "^2.3.3"
 numpy = "^2.3.4"
 scipy = "^1.16.2"
+pytelegrambotapi = "^4.29.1"
+openpyxl = "^3.1.5"
+pytz = "^2025.2"
 
 
 [build-system]

@@ -2,16 +2,17 @@ import pandas as pd
 
 from tools.indicators import get_historical_data, compute_rsi, compute_bollinger, get_csi, compute_csc
 from tools.signal import check_signal_row
-from utils.settings import TICKER, interval, config, STOP_LOSS_PCT
+from utils.settings import TICKER, INTERVAL, config, STOP_LOSS_PCT
 
 
 def test_signal():
 
-    df = get_historical_data(TICKER, interval, 100000)
+    df = get_historical_data(TICKER, INTERVAL, 100000)
     df = compute_rsi(df)
     df = compute_bollinger(df)
     df = get_csi(df)
-    df = compute_csc(df, config['min_cluster'], config['bull_quant'], config['bear_quant'])
+    df = compute_csc(df)
+
 
     signals = [None]
     for i in range(1, len(df)):
@@ -58,8 +59,8 @@ def test_signal():
                     else (entry_price - exit_price) / entry_price * 100
                 )
                 completed_trades.append({
-                    'entry_time': df.iloc[entry_index]['timestamp'],
-                    'exit_time': df.iloc[i]['timestamp'],
+                    'entry_time': df.iloc[entry_index]['time'],
+                    'exit_time': df.iloc[i]['time'],
                     'position_type': position_type,
                     'entry_price': entry_price,
                     'exit_price': exit_price,
@@ -73,7 +74,7 @@ def test_signal():
     trades_df.to_csv('trades_complete.csv', sep=';', index=False)
 
     print("Последние сделки:")
-    print(trades_df.tail(10))
+    print(trades_df.tail(50000))
 
     total_pnl = trades_df['pnl_%'].sum()
     print(f"\nОбщий PnL по стратегии: {total_pnl:.2f}%")

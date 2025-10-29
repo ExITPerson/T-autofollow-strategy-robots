@@ -34,4 +34,3 @@ class TinkoffAutoFollowIntegration:
         from tinkoff.invest import Client
         client = Client(T_TOKEN)
         return client
-
