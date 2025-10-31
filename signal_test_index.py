@@ -81,8 +81,8 @@ if __name__ == '__main__':
         trades_df['entry_time'] = pd.to_datetime(trades_df['entry_time'])
         trades_df['exit_time'] = pd.to_datetime(trades_df['exit_time'])
 
-        start_date = pd.to_datetime('2025-01-11').tz_localize('UTC')
-        end_date = pd.to_datetime('2025-10-27').tz_localize('UTC')
+        start_date = pd.to_datetime('2025-04-29').tz_localize('UTC')
+        end_date = pd.to_datetime('2025-10-29').tz_localize('UTC')
 
         filtered_trades = trades_df[(trades_df['entry_time'] >= start_date) & (trades_df['entry_time'] <= end_date)]
 
@@ -92,17 +92,18 @@ if __name__ == '__main__':
 
         static = {"PNL": total_pnl, "TICKER": TICK, "start_time": trade[0]['entry_time'], 'end_time': trade[-1]['entry_time']}
         # total_pnl = trades_df['pnl_%'].sum()
+        # if static['PNL'] > 10:
         print(f"\nОбщий PnL по стратегии: {total_pnl:.2f}% по позиции '{TICK} за период {trade[0]['entry_time']} - {trade[-1]['entry_time']}")
 
         statistic.append(static)
 
     static_df = pd.DataFrame(statistic)
-    static_df.to_csv(f'reports/indicators_reports/csv/per-40_std-1_stop-4_exit-3_cluster-3_rsi-60.csv', sep=';', index=False)
+    static_df.to_csv(f'reports/indicators_reports/csv/per-25_std-2.5_stop-3_exit-8_cluster-1_bull-65_bear-35_rsi-60_min-1.csv', sep=';', index=False)
 
     for col in static_df.select_dtypes(include=['datetime64[ns, UTC]', 'datetime64[ns, tz]']).columns:
         static_df[col] = static_df[col].dt.tz_localize(None)
 
-    excel_path = 'reports/indicators_reports/excel/per-40_std-1_stop-4_exit-3_cluster-3_rsi-60.xlsx'
+    excel_path = 'reports/indicators_reports/excel/per-25_std-2.5_stop-3_exit-8_cluster-1_bull-65_bear-35_rsi-60_min-1.xlsx'
     with pd.ExcelWriter(excel_path, engine='openpyxl') as writer:
         static_df.to_excel(writer, index=False, sheet_name='Summary')
         workbook = writer.book

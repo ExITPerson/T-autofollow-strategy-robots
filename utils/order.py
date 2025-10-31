@@ -11,7 +11,7 @@ from utils.tools_autofollow import get_stop_loss
 
 def place_order(ticker, side, qty_eth, stop_price):
     try:
-        with Client(T_TOKEN) as client:
+        with Client(T_TOKEN, verify=False) as client:
             # Берем первую стратегию ведущего
             strategy = client.strategy_api.get_autofollow_strategies().strategies[0]
 
@@ -38,10 +38,11 @@ def place_order(ticker, side, qty_eth, stop_price):
             )
     except Exception as e:
         print(f'Ошибка ордера: {e}')
+        bot.send_message(TELEGRAM_CHAT_ID, f'Ошибка ордера: {e} {e.__doc__} {e.args}')
 
 def close_position(ticker, position_type, qty_eth):
     try:
-        with Client(T_TOKEN) as client:
+        with Client(T_TOKEN, verify=False) as client:
             # Берем первую стратегию ведущего
             strategy = client.strategy_api.get_autofollow_strategies().strategies[0]
 

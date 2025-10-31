@@ -66,7 +66,7 @@ while True:
                     entry_price = latest['close']
                     stop_price = entry_price * (1 - STOP_LOSS_PCT) if signal == 'buy' else entry_price * (1 + STOP_LOSS_PCT)
                     position_type = 'long' if signal == 'buy' else 'short'
-                    entry_time = datetime.datetime.now()
+                    entry_time = datetime.datetime.now(pytz.timezone('Europe/Moscow'))
 
                     place_order(TICKER, position_type, TRADE_QTY_ETH, stop_price)
                     entry_history.append((entry_time, signal))
@@ -78,15 +78,14 @@ while True:
                     })
                     bot.send_message(
                         TELEGRAM_CHAT_ID,
-                        f"Открытие позиции: {open_positions['type'].upper()} по {entry_price:.2f} ({signal})"
+                        f"Открытие позиции: {open_positions['type'].upper()} по {entry_price:.2f}"
                     )
                 positions_to_remove = []
                 current_price = latest['close']
                 updated_positions = []
                 for pos in open_positions[:]:
                     entry_time = pos['entry_time']
-                    entry_time_naive = entry_time.replace(tzinfo=None)
-                    elapsed = (datetime.datetime.now(pytz.timezone('Europe/Moscow')) - entry_time_naive).total_seconds()
+                    elapsed = (datetime.datetime.now(pytz.timezone('Europe/Moscow')) - entry_time).total_seconds()
                     position_data = get_created_at_position()
                     position_size = float(position_data['lots']) if position_data else 0
 

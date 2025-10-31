@@ -65,7 +65,7 @@ def get_last_closed_candle():
     last_candle = df.iloc[-2]
     now = datetime.now(pytz.timezone('Europe/Moscow'))
 
-    if (now - (last_candle['time'].to_pydatetime().replace(tzinfo=None))).total_seconds() >= 300:
+    if (now - (last_candle['time'].to_pydatetime()).astimezone(pytz.timezone('Europe/Moscow'))).total_seconds() >= 300:
         return last_candle.to_frame().T
     else:
         print("Свеча еще не закрыта. Пропускаем")

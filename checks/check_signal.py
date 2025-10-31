@@ -74,7 +74,7 @@ def test_signal():
     trades_df.to_csv('trades_complete.csv', sep=';', index=False)
 
     print("Последние сделки:")
-    print(trades_df.tail(50000))
+    print(trades_df.tail(10))
 
     total_pnl = trades_df['pnl_%'].sum()
     print(f"\nОбщий PnL по стратегии: {total_pnl:.2f}%")
